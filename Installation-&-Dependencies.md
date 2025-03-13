@@ -1,0 +1,1 @@
+Step-by-step guide on installing necessary tools (SRA-Toolkit, Trimmomatic, GetOrganelle, SMALT, SAMtools, BCFtools)
