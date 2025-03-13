@@ -48,7 +48,17 @@ wget
 cd ..
 ```
 
-### Step 3: Create a _**samples**_ file for job array submissions
+
+
+### Step 3: Configure job accounting
+
+‼️ Proper accounting is essential for job allocation and billing on shared computing resources. The account string `l_fishgenomics_at_kul` should be changed to match your specific project allocation in all script headers. This ensures that computational resources used by your jobs are correctly allocated to your research group account.
+
+```
+#SBATCH --account=l_fishgenomics_at_kul
+```
+
+### Step 4: Create a _**samples**_ file for job array submissions
 
 The metagenomic sequencing data used in this study was retrieved from the NCBI Sequence Read Archive (SRA). These datasets represent different freshwater environments with varying diatom abundances:
 * AveRiv (Ave River, Portugal) – Non-bloom freshwater samples, lower diatom abundance
