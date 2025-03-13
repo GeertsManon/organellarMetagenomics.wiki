@@ -27,11 +27,8 @@ From the assembly visualization and taxonomic identification steps onward, all a
 * MAFFT (v7.490) – Multiple sequence alignment
 * RAxML-NG (v1.1.0) – Maximum-likelihood phylogenetic analysis
 * MAUVE (v2.4.0) – Whole-plastome alignment and synteny analysis
+* circlize (v0.4.16) – Circular genome visualization in R (v4.4.1)
 
 Web-Based Tools
 * GeSeq – Plastome annotation ([CHLOROBOX GeSeq](https://chlorobox.mpimp-golm.mpg.de/geseq.html))
 * OrganellarGenomeDRAW (OGDRAW) – Genome visualization ([OGDRAW Webtool](https://chlorobox.mpimp-golm.mpg.de/OGDraw.html))
-
-Local R Analysis
-* R (v4.4.1) – Statistical analysis and visualization
-* > circlize (v0.4.16) – Circular genome visualization
