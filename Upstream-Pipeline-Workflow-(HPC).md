@@ -26,7 +26,7 @@ OrganellarMetagenomics/
     ├── downloadData-B.slurm
     ├── trimReads.slurm
     ├── assembleReads.slurm
-    └── analyzeAssemblies.slurm
+    └── qualityAssembly.slurm
 ```
 
 ## 1. Environment Preparation
@@ -37,18 +37,25 @@ OrganellarMetagenomics/
 mkdir OrganellarMetagenomics
 cd OrganellarMetagenomics
 mkdir scripts
-TODO
 ```
 
 ### Step 2: Download pipeline scripts
 
 ```bash
+# Create scripts directory
+mkdir -p scripts
 cd scripts
-wget
+
+# Download scripts directly from GitHub repository
+wget https://raw.githubusercontent.com/GeertsManon/organellarMetagenomics/main/downloadData-A.slurm
+wget https://raw.githubusercontent.com/GeertsManon/organellarMetagenomics/main/downloadData-B.slurm
+wget https://raw.githubusercontent.com/GeertsManon/organellarMetagenomics/main/trimReads.slurm
+wget https://raw.githubusercontent.com/GeertsManon/organellarMetagenomics/main/assembleReads.slurm
+wget https://raw.githubusercontent.com/GeertsManon/organellarMetagenomics/main/qualityAssembly.slurm
+
+# Return to main directory
 cd ..
 ```
-
-
 
 ### Step 3: Configure job accounting
 
@@ -84,7 +91,7 @@ Create a file called `samples` in the project root directory with the following 
 
 Each Run Accession (SRA ID) represents an individual sequencing run, and multiple runs may belong to the same BioSample.
 
-!!! ALL `downloadData-A.slurm`, `downloadData-B.slurm`, and `trimReads.slurm` SCRIPTS RELY ON THIS FILE.
+‼️ `downloadData-A.slurm`, `downloadData-B.slurm`, and `trimReads.slurm` scripts rely on this specific file name.
 
 ### Step 4: Create the adapter sequences file
 
@@ -119,15 +126,14 @@ CONFIG=samples
 SRR=$(awk -v ID=$SLURM_ARRAY_TASK_ID '$1==ID {print $2}' $CONFIG)
 ```
 
-This approach allows you to process all 16 samples in parallel, significantly reducing the total processing time.
-
+This approach allows you to process all 16 datasets in parallel, significantly reducing the total processing time.
 
 ## 2. Data Retrieval and Trimming
 
 This details the process of retrieving metagenomic data from public repositories and preparing it for assembly.
 
 ### Step 1: Data Retrieval
-The pipeline uses SRA-Toolkit v3.0.5 to download metagenomic datasets from NCBI's Sequence Read Archive.
+The pipeline uses `SRA-Toolkit` v3.0.5 to download metagenomic datasets from NCBI's Sequence Read Archive.
 
 ```
 sbatch --array=1-16 scripts/downloadData-A.slurm
@@ -135,7 +141,7 @@ sbatch --array=1-16 scripts/downloadData-A.slurm
 This command launches the `downloadData-A.slurm` script for each sample, which:
 
 1. Retrieves the SRA ID for the current job from the `samples` file
-2. Uses prefetch to download the SRA file for that accession
+2. Uses `prefetch` to download the SRA file for that accession
 3. Automatically launches `downloadData-B.slurm` upon completion
 
 ### Step 2: Convert SRA to FASTQ format
@@ -151,7 +157,7 @@ The `downloadData-B.slurm` script:
 2. Automatically launches `trimReads.slurm` for quality filtering
 
 ### Step 3: Verify data completeness
-Upon completion of data retrieval, the pipeline automatically generates a comprehensive log file (`1_RawData/results.log`) that documents the download status of each sample. This file can be accessed by `cat 1_RawData/results.log | sort -k1 -n` and contains four key columns:
+Upon completion of data retrieval, the pipeline automatically generates a log file (`1_RawData/results.log`) that documents the download status of each dataset. This file can be accessed by `cat 1_RawData/results.log | sort -k1 -n` and contains four columns:
 
 * `SLURM_ARRAY_TASK_ID`: The job array index corresponding to each sample
 * `SRR`: The SRA accession identifier
