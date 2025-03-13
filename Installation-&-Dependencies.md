@@ -1,6 +1,6 @@
 # System Requirements
 
-The OrganellarMetagenomics pipeline is designed to run on high-performance computing (HPC) clusters and has been tested on the Vlaams Supercomputer Center (VSC-HPC, Leuven, Belgium). The pipeline is Slurm-based, meaning job submission and resource management are handled via Slurm scripts.
+The **OrganellarMetagenomics** pipeline is designed to run on high-performance computing (HPC) clusters and has been tested on the Vlaams Supercomputer Center (VSC-HPC, Leuven, Belgium). The pipeline is Slurm-based, meaning job submission and resource management are handled via Slurm scripts.
 
 # Supercomputer (VSC-HPC) Tools
 
