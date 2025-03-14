@@ -1,6 +1,6 @@
 # Upstream Pipeline Workflow (HPC)
 
-This section describes the **OrganellarMetagenomics** pipeline workflow, from data retrieval to quality assessment. The pipeline runs on the Vlaams Supercomputer Center (VSC-HPC) and utilizes Slurm job arrays to process multiple samples in parallel efficiently.
+This section describes the **OrganellarMetagenomics** pipeline workflow, from data retrieval to quality assessment. The pipeline runs on the Vlaams Supercomputer Center (VSC-HPC) (https://www.vscentrum.be/) and utilizes Slurm job arrays to process multiple samples in parallel efficiently.
 
 The OrganellarMetagenomics pipeline consists of five main steps:
 
@@ -18,9 +18,8 @@ The data processing will be structured as follows:
 OrganellarMetagenomics/
 ├── 1_RawData/                  # Downloaded FASTQ files
 ├── 2_TrimmedData/              # Trimmed FASTQ files
-├── 3_ConcatenatedData/         # Concatenated FASTQ files (only for AveRiv)
-├── 4_Assembly/                 # GetOrganelle assembly outputs
-├── 5_QualityAssembly/
+├── 3_Assembly/                 # GetOrganelle assembly outputs
+├── 4_QualityAssembly/
 └── scripts/                    # Pipeline scripts
     ├── downloadData-A.slurm
     ├── downloadData-B.slurm
@@ -54,20 +53,24 @@ The metagenomic sequencing data used in this study was retrieved from the NCBI S
 
 Create a file called `samples` in the project root directory with the following content:
 
-| ID | Run Accession | BioSample ID | Dataset  |
-|----|-------------|-------------|---------|
-| 1  | ERR7929439  | SAMEA12185346 | AveRiv  |
-| 2  | ERR7929537  | SAMEA12185346 | AveRiv  |
-| 3  | ERR7929557  | SAMEA12185347 | AveRiv  |
-| 4  | ERR7929451  | SAMEA12185347 | AveRiv  |
-| 5  | ERR7929462  | SAMEA12185348 | AveRiv  |
-| 6  | ERR7929570  | SAMEA12185348 | AveRiv  |
-| 7  | ERR7929651  | SAMEA12185349 | AveRiv  |
-| 8  | ERR7929524  | SAMEA12185349 | AveRiv  |
-| 9  | ERR7929542  | SAMEA12185350 | AveRiv  |
-| 10 | ERR7929654  | SAMEA12185350 | AveRiv  |
-| 15 | SRR10955151 | SAMN12795923 | LakeMen |
-| 16 | ERR9631049  | SAMEA14109794 | ResCRep |
+| ID  | Run Accession | BioSample ID  | Dataset  |
+|---- |------------- |------------- |--------- |
+| 1   | ERR7929439  | SAMEA12185346 | AveRiv   |
+| 2   | ERR7929537  | SAMEA12185346 | AveRiv   |
+| 3   | ERR7929557  | SAMEA12185347 | AveRiv   |
+| 4   | ERR7929451  | SAMEA12185347 | AveRiv   |
+| 5   | ERR7929462  | SAMEA12185348 | AveRiv   |
+| 6   | ERR7929570  | SAMEA12185348 | AveRiv   |
+| 7   | ERR7929651  | SAMEA12185349 | AveRiv   |
+| 8   | ERR7929524  | SAMEA12185349 | AveRiv   |
+| 9   | ERR7929542  | SAMEA12185350 | AveRiv   |
+| 10  | ERR7929654  | SAMEA12185350 | AveRiv   |
+| 11  | ERR7929666  | SAMEA12185351 | AveRiv   |
+| 12  | ERR7929552  | SAMEA12185351 | AveRiv   |
+| 13  | ERR7929567  | SAMEA12185352 | AveRiv   |
+| 14  | ERR7929671  | SAMEA12185352 | AveRiv   |
+| 15  | SRR10955151 | SAMN12795923  | LakeMen  |
+| 16  | ERR9631049  | SAMEA14109794 | ResCRep  |
 
 Each Run Accession (SRA ID) represents an individual sequencing run, and multiple runs may belong to the same BioSample.
 
@@ -180,3 +183,16 @@ The `trimReads.slurm` script performs:
    - Using a 4-base sliding window approach with `SLIDINGWINDOW:4:20`, quality trimming is performed by scanning the read and trimming it whenever the average Phred score falls below 20.
    - Short read removal using `MINLEN:50` 
 3. Post-trimming Quality Assessment (`FastQC` v0.11.8)
+
+Only paired-end reads will be used for assembly. The resulting AveRiv paired-end reads (7 samples × 2 sequencing runs × 2 paired-end files) are concatenated into two final files (R1 and R2), as no significant differences in species composition between the seven replicates were previously found [(Curto et al., 2024)]. The other files are just renamed for clarity: 
+```
+cat 2_TrimmedData/*ERR7*R1_paired* > 2_TrimmedData/AveRiv_R1_paired.fastq.gz
+cat 2_TrimmedData/*ERR7*R2_paired* > 2_TrimmedData/AveRiv_R2_paired.fastq.gz
+
+mv 2_TrimmedData/15_SRR10955151_R1_paired.fastq.gz > 2_TrimmedData/LakeMan_R1_paired.fastq.gz
+mv 2_TrimmedData/15_SRR10955151_R2_paired.fastq.gz > 2_TrimmedData/LakeMan_R2_paired.fastq.gz
+
+mv 2_TrimmedData/16_ERR9631049_R1_paired.fastq.gz > 2_TrimmedData/ResCRep_R1_paired.fastq.gz
+mv 2_TrimmedData/16_ERR9631049_R2_paired.fastq.gz > 2_TrimmedData/ResCRep_R2_paired.fastq.gz
+
+```
