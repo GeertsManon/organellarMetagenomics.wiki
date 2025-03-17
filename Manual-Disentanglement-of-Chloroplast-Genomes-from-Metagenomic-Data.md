@@ -135,7 +135,7 @@ This structure reflects a characteristic quadripartite structure of diatom plast
 # AveRiv Dataset Disentanglement
 
 The AveRiv dataset presented significant challenges due to low diatom abundance and taxonomically distinct groups (_Cyclotella_ and _Cryptomonas_) sharing conserved ribosomal regions. The assembly was fragmented at GC-rich ribosomal gene regions and in the LSC region. This dataset required a reference-guided approach using a closely related plastome (_Cyclotella atomus_) to reconstruct the complete plastome from three fragmented scaffolds. The assembly complexity was further increased by bacterial interference and the similar relative abundances of co-occurring taxonomic groups.
-We will only focus on the assembly graph generated with a Word Size of 60, which generated the best results. 
+Here, we focused on the assembly graph generated with a Word Size of 60, which resulted in the highest contig connectivity. 
 
 ## **Step 1**: Load the assembly graph
 
