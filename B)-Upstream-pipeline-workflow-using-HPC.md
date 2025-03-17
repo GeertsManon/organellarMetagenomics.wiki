@@ -1,4 +1,3 @@
-# Upstream pipeline workflow (HPC)
 
 This documentation describes the **OrganellarMetagenomics** pipeline, a comprehensive workflow for extracting and assembling organellar genomes from metagenomic data. Designed for high-performance computing environments, the pipeline efficiently processes environmental DNA samples to recover complete chloroplast genomes and can be applied to all microbial eukaryotes, with examples focused on diatom species.
 The pipeline runs on the Vlaams Supercomputer Center (VSC-HPC) (https://www.vscentrum.be/) and leverages Slurm job arrays for parallel processing of multiple samples, maximizing computational efficiency.
