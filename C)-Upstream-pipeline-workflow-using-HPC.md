@@ -3,15 +3,13 @@
 This documentation describes the **OrganellarMetagenomics** pipeline, a comprehensive workflow for extracting and assembling organellar genomes from metagenomic data. Designed for high-performance computing environments, the pipeline efficiently processes environmental DNA samples to recover complete chloroplast genomes and can be applied to all microbial eukaryotes, with examples focused on diatom species.
 The pipeline runs on the Vlaams Supercomputer Center (VSC-HPC) (https://www.vscentrum.be/) and leverages Slurm job arrays for parallel processing of multiple samples, maximizing computational efficiency.
 
-The OrganellarMetagenomics workflow consists of six main phases representing the upstream analyses performed on HPC infrastructure. Additional downstream analyses (annotation, comparative genomics, phylogenetic analysis) are performed on local computers and are not covered in this section.
+The OrganellarMetagenomics workflow comprises five main phases representing the upstream analyses performed on HPC infrastructure:
 
 1. **Environment Preparation**: Setting up directories and sample information
 2. **Data Retrieval**: Downloading eDNA metagenomic data from public repositories
 3. **Read Processing**: Quality control and trimming of raw sequencing reads
 4. **Assembly**: Using GetOrganelle for targeted assembly of plastomes
 5. **Optimizing Assembly**: Refining assembly parameters for improved results
-6. **Quality Assessment**: Validating assemblies through mapping and variant calling
-
 
 The data processing will be structured as follows: 
 
@@ -311,7 +309,5 @@ Rather than relying on the automatically outputted scaffolds (`other_pt.K127.com
 
 Before proceeding to quality assessment, see https://github.com/GeertsManon/organellarMetagenomics/wiki/Manual-Disentanglement-of-Chloroplast-Genomes-from-Metagenomic-Data for manual disentanglement approaches.
 
-
-## 6. Quality Assessment
 
 
