@@ -309,16 +309,8 @@ other_pt.K127.complete.graph1.selected_graph.gfa
 
 Rather than relying on the automatically outputted scaffolds (`other_pt.K127.complete.graph1.2.path_sequence.fasta`), manual disentanglement of the raw assembly graph (`extended_K127.assembly_graph.fastg`) was performed.
 
-Before proceeding to quality assessment, manually construct a scaffold from the assembly graph following the typical chloroplast genome structure:
+Before proceeding to quality assessment, see https://github.com/GeertsManon/organellarMetagenomics/wiki/Manual-Disentanglement-of-Chloroplast-Genomes-from-Metagenomic-Data for manual disentanglement approaches.
 
-* First LSC (Large Single Copy)
-* Then IRa (Inverted Repeat a)
-* Then SSC (Small Single Copy)
-* Then IRb (Inverted Repeat b)
-
-This will be explained in detail in other sections. 
-
-Save the manually constructed scaffold as `4_QualityAssembly/$SAMPLE/$SAMPLE.fasta`
 
 ## 6. Quality Assessment
 
