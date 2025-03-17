@@ -27,14 +27,14 @@ Below are step-by-step guides for each dataset, progressing from simpler (LakeMe
 
 The LakeMen dataset contains a high abundance of a single, genetically distinct diatom species. This resulted in a straightforward assembly with a clear quadripartite structure (LSC, SSC, IRa, IRb). No manual filtering by depth was required as GetOrganelle automatically produced a complete assembly. The graph was unambiguous after BLAST identification, with all four regions directly connected without any alternative paths.
 
-**Step 1**: Load the assembly graph
+## **Step 1**: Load the assembly graph
 
 1. Open Bandage 
 2. Load the `extended_K127.assembly_graph.fastg` file from your assembly directory
 3. Click "Draw graph" to visualize the assembly
 ![image](https://github.com/user-attachments/assets/8cb93b34-440b-4520-996d-8957e9b014e2)
 
-**Step 2**: Identify target contigs 
+## **Step 2**: Identify target contigs 
 
 1. Create a BLAST database from all contigs in the assembly graph by clicking on "Create/view BLAST search", then "Build database"
 2. Load automatically outputted scaffolds by GetOrganelle (`other_pt.K127.complete.graph1.1.path_sequence.fasta`) to BLAST against all contigs in the graph
@@ -44,7 +44,7 @@ The LakeMen dataset contains a high abundance of a single, genetically distinct 
 
 Note: For the LakeMen dataset, additional filtering by depth was unnecessary as the graph was unambiguous after BLAST identification. The quadripartite structure was already clearly defined, and all four regions (LSC, IRa, SSC, IRb) were directly connected without any ambiguous nodes or alternative paths, making the reconstruction straightforward.
 
-**Step 3**: Isolate target contigs
+## **Step 3**: Isolate target contigs
 
 1. Select the contigs that were identified as target contig 
 2. Copy-paste the corresponding node numbers (eg. 9775822, 9779640, 9789496) 
@@ -52,7 +52,7 @@ Note: For the LakeMen dataset, additional filtering by depth was unnecessary as 
 4. Save visible graph to GFA format (eg. `LakeMen_filtered.gfa`)
 <img width="1302" alt="image" src="https://github.com/user-attachments/assets/1294c10c-7a8e-47ec-b6e2-773b00238d93" />
 
-**Step 4**: Refine filtered graph
+## **Step 4**: Refine filtered graph
 
 1. Load the filtered graph (`LakeMen_filtered.gfa`) from your assembly directory
 2. Click "Draw graph" to visualize the assembly. This time, draw the contigs in double style (instead of single)
@@ -64,7 +64,7 @@ Note: For the LakeMen dataset, additional filtering by depth was unnecessary as 
 This structure reflects a characteristic quadripartite structure of diatom plastomes, which consists of an unduplicated large loop reflecting the Large Single Copy (LSC) region, a Small Single Copy (SSC) region, and two nodes connecting the loops (IRa and IRb). 
 
 
-**Step 5**: Save entire structure to FASTA format
+## **Step 5**: Save entire structure to FASTA format
 
 1. Click on "Output" and "Specify exact path for copy/save"
 2. Click on "Circular path"
@@ -79,14 +79,14 @@ This structure reflects a characteristic quadripartite structure of diatom plast
 
 The ResCRep dataset contains multiple closely related diatom species in the same sample. The assembly graph showed two distinct plastome structures from at least two related diatom species. Manual filtering based on sequencing depth was necessary and successfully isolated the dominant species' plastome. Additional node merging was required to complete the quadripartite structure. Differential species abundance allowed recovery of one complete plastome.
 
-**Step 1**: Load the assembly graph
+## **Step 1**: Load the assembly graph
 
 1. Open Bandage 
 2. Load the `extended_K127.assembly_graph.fastg` file from your assembly directory
 3. Click "Draw graph" to visualize the assembly
 ![image](https://github.com/user-attachments/assets/98efef7f-8a50-4e42-bfab-1b2a806ea60b)
 
-**Step 2**: Identify target contigs by BLAST 
+## **Step 2**: Identify target contigs by BLAST 
 
 1. Create a BLAST database from all contigs in the assembly graph by clicking on "Create/view BLAST search", then "Build database"
 2. Load automatically outputted scaffolds by GetOrganelle (`other_pt.K127.complete.graph1.1.path_sequence.fasta`) to BLAST against all contigs in the graph
@@ -94,7 +94,7 @@ The ResCRep dataset contains multiple closely related diatom species in the same
 4. Color contigs by BLAST hit (high-scoring matches will be highlighted)
 ![image](https://github.com/user-attachments/assets/80e93418-81de-4e3d-ac96-0c25648a4bf4)
 
-**Step 3**: Filter based on depth 
+## **Step 3**: Filter based on depth 
 
 We will focus on the quadripartite structure that shows the highest depth. 
 1. Redraw the assembly graph, this time showing contigs with a minimum depth of 12
@@ -105,7 +105,7 @@ We will focus on the quadripartite structure that shows the highest depth.
 5. Save visible graph to GFA format (eg. `ResCRep_filtered.gfa`)
 <img width="1288" alt="image" src="https://github.com/user-attachments/assets/67573b77-1cdc-4ed8-a57e-8d64a0d8722a" />
 
-**Step 4**: Refine filtered graph
+## **Step 4**: Refine filtered graph
 
 1. Load the filtered graph (`ResCRep_filtered.gfa`) from your assembly directory
 2. Click "Draw graph" to visualize the assembly. This time, draw the contigs in double style (instead of single)
@@ -121,7 +121,7 @@ We will focus on the quadripartite structure that shows the highest depth.
 
 This structure reflects a characteristic quadripartite structure of diatom plastomes, which consists of an unduplicated large loop reflecting the Large Single Copy (LSC) region, a Small Single Copy (SSC) region, and two nodes connecting the loops (IRa and IRb). 
 
-**Step 5**: Save entire structure to FASTA format
+## **Step 5**: Save entire structure to FASTA format
 
 1. Click on "Output" and "Specify exact path for copy/save"
 2. Click on "Circular path"
@@ -134,17 +134,17 @@ This structure reflects a characteristic quadripartite structure of diatom plast
 
 # AveRiv Dataset Disentanglement
 
-The AveRiv dataset presented significant challenges due to low diatom abundance and taxonomically distinct groups (_Cyclotella_ and _Cryptomonas_) sharing conserved ribosomal regions. The assembly was fragmented at GC-rich ribosomal gene regions and in the LSC region. This dataset required a reference-guided approach using a closely related plastome (Cyclotella atomus) to reconstruct the complete plastome from three fragmented scaffolds. The assembly complexity was further increased by bacterial interference and the similar relative abundances of co-occurring taxonomic groups.
+The AveRiv dataset presented significant challenges due to low diatom abundance and taxonomically distinct groups (_Cyclotella_ and _Cryptomonas_) sharing conserved ribosomal regions. The assembly was fragmented at GC-rich ribosomal gene regions and in the LSC region. This dataset required a reference-guided approach using a closely related plastome (_Cyclotella atomus_) to reconstruct the complete plastome from three fragmented scaffolds. The assembly complexity was further increased by bacterial interference and the similar relative abundances of co-occurring taxonomic groups.
 We will only focus on the assembly graph generated with a Word Size of 60, which generated the best results. 
 
-**Step 1**: Load the assembly graph
+## **Step 1**: Load the assembly graph
 
 1. Open Bandage
 2. Load the `extended_K127.assembly_graph.fastg` file from your assembly directory
 3. Click "Draw graph" to visualize the assembly
 <img width="1136" alt="image" src="https://github.com/user-attachments/assets/bb572ee1-86aa-4c34-a322-c78d9b731061" />
 
-**Step 2**: Identify target contigs 
+## **Step 2**: Identify target contigs 
 
 1. Create a BLAST database from all contigs in the assembly graph by clicking on "Create/view BLAST search", then "Build database"
 2. Load the custom database comprising eight _Cyclotella_ sequences (`customDB/Cyclotella-n8.seed.fasta`) to BLAST against all contigs in the graph
@@ -155,7 +155,7 @@ We will only focus on the assembly graph generated with a Word Size of 60, which
 6. Save visible graph to GFA format (eg. `AveRiv_filtered-BLAST.gfa`)
 <img width="1204" alt="image" src="https://github.com/user-attachments/assets/0001b7b9-2ee8-4bdb-85a2-2b2dee672064" />
 
-**Step 3**: Filter based on depth 
+## **Step 3**: Filter based on depth 
 
 1. Load the filtered graph (`AveRiv_filtered-BLAST.gfa`) from your assembly directory
 2. Draw the assembly graph, this time showing contigs with a minimum depth of 30
@@ -168,7 +168,7 @@ We will only focus on the assembly graph generated with a Word Size of 60, which
 7. Save visible graph to GFA format (eg. `AveRiv_filtered-BLAST.gfa`)
 <img width="1294" alt="image" src="https://github.com/user-attachments/assets/63df37ec-56f7-4546-9a73-c48d86a6bf82" />
 
-**Step 4**: Refine filtered graph
+## **Step 4**: Refine filtered graph
 
 1. Load the filtered graph (`AveRiv_filtered.gfa`) from your assembly directory
 2. Click "Draw graph" to visualize the assembly. This time, draw the contigs in double style (instead of single)
@@ -184,7 +184,7 @@ We will only focus on the assembly graph generated with a Word Size of 60, which
 
 This structure reflects a characteristic quadripartite structure of diatom plastomes, which consists of an unduplicated large loop reflecting the Large Single Copy (LSC) region, a Small Single Copy (SSC) region, and two nodes connecting the loops (IRa and IRb). This quadripartite structure is fragmented in the IR regions and in the LSC region. 
 
-**Step 5**: Save entire structure to FASTA format
+## **Step 5**: Save entire structure to FASTA format
 
 1. Click on "Output" and "Specify exact path for copy/save"
 2. Do not click on "Circular path"
