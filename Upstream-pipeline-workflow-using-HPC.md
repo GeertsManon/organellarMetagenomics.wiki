@@ -294,7 +294,7 @@ sbatch --export=SAMPLE=AveRiv,WS=140 scripts/finetuneAssembly.slurm
 sbatch --export=SAMPLE=AveRiv,WS=160 scripts/finetuneAssembly.slurm
 ```
 
-5. Manual Disentanglement
+## 5. Manual Disentanglement
 
 After running GetOrganelle, each assembly directory will contain several files:
 ```
@@ -316,7 +316,10 @@ Before proceeding to quality assessment, manually construct a scaffold from the 
 * Then SSC (Small Single Copy)
 * Then IRb (Inverted Repeat b)
 
-Save the manually constructed scaffold as `5_QualityAssembly/$SAMPLE/$SAMPLE.fasta`
+This will be explained in detail in other sections. 
 
-6. Quality Assessment
+Save the manually constructed scaffold as `4_QualityAssembly/$SAMPLE/$SAMPLE.fasta`
+
+## 6. Quality Assessment
+
 
