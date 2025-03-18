@@ -107,6 +107,7 @@ These patterns provide valuable diagnostic information about the assembly's accu
 # Example Case Study: ResCRep Quality Assessment
 
 The ResCRep dataset showcases how quality assessment can validate our disentanglement approach while revealing the presence of multiple related species. The circular plot for ResCRep highlights several important findings.
+<img width="660" alt="image" src="https://github.com/user-attachments/assets/5fff309e-80f8-478b-a2cd-6e424b8318fc" />
 
 ## Mapping Characteristics
 
@@ -121,7 +122,6 @@ The ResCRep dataset showcases how quality assessment can validate our disentangl
 * Allelic depth analysis revealed intriguing patterns, with most heterozygous SNPs showing a ~75/25 ratio, while others displayed a ~50/50 distribution
 * This variation (average ratio 73.09/26.91, SD = 12.58) suggests a mixture of at least three haplotypes, with one dominant haplotype
 * The scattered distribution of SNPs without clustering indicates these represent genuine genetic variation rather than assembly artifacts
-<img width="660" alt="image" src="https://github.com/user-attachments/assets/5fff309e-80f8-478b-a2cd-6e424b8318fc" />
 
 This case study demonstrates that despite the complexity of the ResCRep sample containing multiple related diatom species, our approach successfully isolated and accurately reconstructed the dominant plastome. The quality assessment provides strong evidence that manual disentanglement guided by sequencing depth can produce high-quality organellar genomes from metagenomic data.
 
