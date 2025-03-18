@@ -41,9 +41,9 @@ All core bioinformatics tools required for data retrieval, quality control, asse
 * [CHLOROBOX GeSeq](https://chlorobox.mpimp-golm.mpg.de/geseq.html) – Plastome annotation 
 * [CHLOROBOX OrganellarGenomeDRAW (OGDRAW)](https://chlorobox.mpimp-golm.mpg.de/OGDraw.html) – Genome visualization 
 
-# Installation
+# Installation Steps
 
-**Step 1**: Initial Setup
+## **Step 1**: Initial Setup
 
 ```
 # Clone the repository
@@ -51,7 +51,7 @@ git clone https://github.com/GeertsManon/organellarMetagenomics.git
 cd organellarMetagenomics
 ```
 
-**Step 2**: Configuring Job Accounting
+## **Step 2**: Configuring Job Accounting
 
 ‼️ Proper accounting is essential for job allocation and billing on shared computing resources. The account string `l_fishgenomics_at_kul` should be changed to match your specific project allocation in all script headers. This ensures that computational resources used by your jobs are correctly allocated to your research group account.
 
@@ -60,15 +60,22 @@ cd organellarMetagenomics
 #SBATCH --account=l_fishgenomics_at_kul  # Replace with your project ID
 ```
 
-**Step 3**: Dataset Information
+## **Step 3**: Dataset Configuration
+
+A `datasets.txt` file is included in the repository that maps dataset IDs to SRA accessions and dataset groups. This file is critical for job array operations and is used by most scripts. The file format is tab-delimited with columns for:
+
+* `ID`: Sequential number for each dataset
+* `SRR`: SRA Run Accession number
+* `BioSample`: BioSample accession
+* `Dataset`: Group identifier (e.g., AveRiv, LakeMen, ResCRep)
+
+###  Example datasets
 
 The metagenomic sequencing data used in this study was retrieved from the NCBI Sequence Read Archive (SRA). These datasets represent different freshwater environments with varying diatom abundances:
 
-* AveRiv (Ave River, Portugal) – Non-bloom freshwater samples, lower diatom abundance
-* LakeMen (Lake Mendota, USA) – Algal bloom sample, high diatom abundance
-* ResCRep (Římov Reservoir, Czech Republic) – Algal bloom sample, high diatom abundance
-
-A `datasets.txt` file is included in the GitHub repository for reproducibility purposes. This file contains the mapping between sample IDs, SRA accessions, and dataset groups:
+* AveRiv (Ave River, Portugal): Non-bloom freshwater samples with lower diatom abundance
+* LakeMen (Lake Mendota, USA): Algal bloom sample with high diatom abundance
+* ResCRep (Římov Reservoir, Czech Republic): Algal bloom sample with high diatom abundance
 
 | ID  | SRR | BioSample  | Dataset  |
 |---- |------------- |------------- |--------- |
@@ -91,14 +98,7 @@ A `datasets.txt` file is included in the GitHub repository for reproducibility p
 
 Each Run Accession (SRA ID) represents an individual sequencing run, and multiple runs may belong to the same BioSample.
 
-‼️ Important notes about the `datasets.txt` file:
-
-* It is essential for all job array operations
-* Scripts (`downloadData-A.slurm`, `downloadData-B.slurm`, `trimReads.slurm`) rely on this specific structure
-* Do not change the file name or column format
-* You can modify the values to analyze different datasets as needed
-
-###  Utilizing Job Arrays for Parallel Processing
+##  Parallel Processing with Job Arrays
 
 Slurm job arrays allow for the simultaneous execution of the same script across multiple samples. Instead of manually submitting separate jobs for each dataset, one command runs all jobs in parallel, reducing submission time and improving computational efficiency.
 
@@ -115,6 +115,8 @@ SRR=$(awk -v ID=$SLURM_ARRAY_TASK_ID '$1==ID {print $2}' $CONFIG)
 This approach allows you to process all 16 datasets in parallel, significantly reducing the total processing time.
 
 # References
+
+For detailed information about the tools used in this pipeline, please refer to the following publications:
 
 [Bolger, A. M., Lohse, M., & Usadel, B. (2014). Trimmomatic: a flexible trimmer for Illumina sequence data. Bioinformatics , 30(15), 2114–2120.](http://paperpile.com/b/ZK73Sv/xGbL)
 
