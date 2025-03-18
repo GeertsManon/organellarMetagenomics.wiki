@@ -30,5 +30,5 @@ From the assembly visualization and taxonomic identification steps onward, all a
 * circlize (v0.4.16) – Circular genome visualization in R (v4.4.1)
 
 Web-Based Tools
-* GeSeq – Plastome annotation ([CHLOROBOX GeSeq](https://chlorobox.mpimp-golm.mpg.de/geseq.html))
-* OrganellarGenomeDRAW (OGDRAW) – Genome visualization ([OGDRAW Webtool](https://chlorobox.mpimp-golm.mpg.de/OGDraw.html))
+* [CHLOROBOX GeSeq](https://chlorobox.mpimp-golm.mpg.de/geseq.html) – Plastome annotation 
+* [CHLOROBOX OrganellarGenomeDRAW (OGDRAW)](https://chlorobox.mpimp-golm.mpg.de/OGDraw.html) – Genome visualization 
