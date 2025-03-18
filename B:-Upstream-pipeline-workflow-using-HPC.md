@@ -18,7 +18,7 @@ OrganellarMetagenomics/
 ├── 2_TrimmedData/              # Trimmed FASTQ files
 ├── 3_Assembly/                 # GetOrganelle assembly outputs
 │   ├── AveRiv/                 # Ave River dataset (default parameters)
-│   ├── AveRiv_R40_WS60/        # Optimized parameters
+│   ├── AveRiv_R40_DBn8_WS60/   # Optimized parameters
 │   ├── ...
 │   ├── LakeMen/                # Lake Mendota dataset
 │   └── ResCRep/                # Římov Reservoir dataset
@@ -28,6 +28,8 @@ OrganellarMetagenomics/
 │   └── ResCRep/                # Quality assessment for Římov Reservoir assemblies
 ├── customDB/                   # Custom reference databases
 └── scripts/                    # Pipeline scripts
+└── datasets.txt                # Configuration file for job array submissions containing metadata 
+└── adapters.fasta              # Adapter sequences used for trimming
 ```
 
 ## 1. Environment Preparation
