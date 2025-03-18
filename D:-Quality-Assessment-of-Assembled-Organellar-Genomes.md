@@ -125,9 +125,3 @@ The ResCRep dataset showcases how quality assessment can validate our disentangl
 
 This case study demonstrates that despite the complexity of the ResCRep sample containing multiple related diatom species, our approach successfully isolated and accurately reconstructed the dominant plastome. The quality assessment provides strong evidence that manual disentanglement guided by sequencing depth can produce high-quality organellar genomes from metagenomic data.
 
-# References
-
-[Danecek, P., Bonfield, J. K., Liddle, J., Marshall, J., Ohan, V., Pollard, M. O., Whitwham, A., Keane, T., McCarthy, S. A., Davies, R. M., & Li, H. (2021). Twelve years of SAMtools and BCFtools. GigaScience, 10(2). https://doi.org/](http://paperpile.com/b/ZK73Sv/VFk6)[10.1093/gigascience/giab008](http://dx.doi.org/10.1093/gigascience/giab008)
-
-[Gu, Z., Gu, L., Eils, R., Schlesner, M., & Brors, B. (2014). circlize implements and enhances circular visualization in R. Bioinformatics (Oxford, England), 30(19), 2811–2812.](http://paperpile.com/b/ZK73Sv/YmPF)
-
