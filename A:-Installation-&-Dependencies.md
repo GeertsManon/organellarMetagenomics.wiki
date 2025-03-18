@@ -30,11 +30,11 @@ All core bioinformatics tools required for data retrieval, quality control, asse
 |------|---------|---------|
 | Bandage | v0.8.1 | Assembly graph visualization and manual disentanglement |
 | Geneious Prime | Latest | Genome analysis platform with plugins: |
-| └─ MAFFT | v7.490 | Multiple sequence alignment |
-| └─ RAxML-NG | v1.1.0 | Maximum-likelihood phylogenetic analysis |
-| └─ MAUVE | v2.4.0 | Whole-plastome alignment and synteny analysis |
+| └─ MAFFT | v1.5.0 | Multiple sequence alignment |
+| └─ RAxML-NG | v4.0 | Maximum-likelihood phylogenetic analysis |
+| └─ MAUVE | v1.1.3 | Whole-plastome alignment and synteny analysis |
 | R | v4.4.1 | Statistical computing environment |
-| └─ circlize | v0.4.16 | Circular genome visualization in R |
+| └─ circlize | v0.4.16 | Circular genome visualization in R and R Studio |
 
 # Web-Based Tools
 
