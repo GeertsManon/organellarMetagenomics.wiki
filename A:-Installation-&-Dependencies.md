@@ -41,6 +41,79 @@ All core bioinformatics tools required for data retrieval, quality control, asse
 * [CHLOROBOX GeSeq](https://chlorobox.mpimp-golm.mpg.de/geseq.html) – Plastome annotation 
 * [CHLOROBOX OrganellarGenomeDRAW (OGDRAW)](https://chlorobox.mpimp-golm.mpg.de/OGDraw.html) – Genome visualization 
 
+# Installation
+
+**Step 1**: Initial Setup
+
+```
+# Clone the repository
+git clone https://github.com/GeertsManon/organellarMetagenomics.git
+cd organellarMetagenomics
+```
+
+**Step 2**: Configuring Job Accounting
+
+‼️ Proper accounting is essential for job allocation and billing on shared computing resources. The account string `l_fishgenomics_at_kul` should be changed to match your specific project allocation in all script headers. This ensures that computational resources used by your jobs are correctly allocated to your research group account.
+
+```
+# In all .slurm scripts, change:
+#SBATCH --account=l_fishgenomics_at_kul  # Replace with your project ID
+```
+
+**Step 3**: Dataset Information
+
+The metagenomic sequencing data used in this study was retrieved from the NCBI Sequence Read Archive (SRA). These datasets represent different freshwater environments with varying diatom abundances:
+
+* AveRiv (Ave River, Portugal) – Non-bloom freshwater samples, lower diatom abundance
+* LakeMen (Lake Mendota, USA) – Algal bloom sample, high diatom abundance
+* ResCRep (Římov Reservoir, Czech Republic) – Algal bloom sample, high diatom abundance
+
+A `datasets.txt` file is included in the GitHub repository for reproducibility purposes. This file contains the mapping between sample IDs, SRA accessions, and dataset groups:
+
+| ID  | SRR | BioSample  | Dataset  |
+|---- |------------- |------------- |--------- |
+| 1   | ERR7929439  | SAMEA12185346 | AveRiv   |
+| 2   | ERR7929537  | SAMEA12185346 | AveRiv   |
+| 3   | ERR7929557  | SAMEA12185347 | AveRiv   |
+| 4   | ERR7929451  | SAMEA12185347 | AveRiv   |
+| 5   | ERR7929462  | SAMEA12185348 | AveRiv   |
+| 6   | ERR7929570  | SAMEA12185348 | AveRiv   |
+| 7   | ERR7929651  | SAMEA12185349 | AveRiv   |
+| 8   | ERR7929524  | SAMEA12185349 | AveRiv   |
+| 9   | ERR7929542  | SAMEA12185350 | AveRiv   |
+| 10  | ERR7929654  | SAMEA12185350 | AveRiv   |
+| 11  | ERR7929666  | SAMEA12185351 | AveRiv   |
+| 12  | ERR7929552  | SAMEA12185351 | AveRiv   |
+| 13  | ERR7929567  | SAMEA12185352 | AveRiv   |
+| 14  | ERR7929671  | SAMEA12185352 | AveRiv   |
+| 15  | SRR10955151 | SAMN12795923  | LakeMen  |
+| 16  | ERR9631049  | SAMEA14109794 | ResCRep  |
+
+Each Run Accession (SRA ID) represents an individual sequencing run, and multiple runs may belong to the same BioSample.
+
+‼️ Important notes about the `datasets.txt` file:
+
+* It is essential for all job array operations
+* Scripts (`downloadData-A.slurm`, `downloadData-B.slurm`, `trimReads.slurm`) rely on this specific structure
+* Do not change the file name or column format
+* You can modify the values to analyze different datasets as needed
+
+###  Utilizing Job Arrays for Parallel Processing
+
+Slurm job arrays allow for the simultaneous execution of the same script across multiple samples. Instead of manually submitting separate jobs for each dataset, one command runs all jobs in parallel, reducing submission time and improving computational efficiency.
+
+* Each dataset has an index number (ID) in the `datasets.txt` file
+* The `--array=1-16` flag in Slurm executes the script separately for each dataset
+* The script reads the corresponding SRA ID from datasets using its job index
+
+Example of how each script accesses the appropriate sample:
+```
+# Inside each Slurm script
+CONFIG=datasets.txt
+SRR=$(awk -v ID=$SLURM_ARRAY_TASK_ID '$1==ID {print $2}' $CONFIG)
+```
+This approach allows you to process all 16 datasets in parallel, significantly reducing the total processing time.
+
 # References
 
 [Bolger, A. M., Lohse, M., & Usadel, B. (2014). Trimmomatic: a flexible trimmer for Illumina sequence data. Bioinformatics , 30(15), 2114–2120.](http://paperpile.com/b/ZK73Sv/xGbL)
