@@ -33,3 +33,25 @@ From the assembly visualization and taxonomic identification steps onward, all a
 
 * [CHLOROBOX GeSeq](https://chlorobox.mpimp-golm.mpg.de/geseq.html) – Plastome annotation 
 * [CHLOROBOX OrganellarGenomeDRAW (OGDRAW)](https://chlorobox.mpimp-golm.mpg.de/OGDraw.html) – Genome visualization 
+
+# References
+
+[Bolger, A. M., Lohse, M., & Usadel, B. (2014). Trimmomatic: a flexible trimmer for Illumina sequence data. Bioinformatics , 30(15), 2114–2120.](http://paperpile.com/b/ZK73Sv/xGbL)
+
+[Camacho, C., Coulouris, G., Avagyan, V., Ma, N., Papadopoulos, J., Bealer, K., & Madden, T. L. (2009). BLAST+: architecture and applications. BMC Bioinformatics, 10, 421.](http://paperpile.com/b/ZK73Sv/Sfzp)
+
+[Danecek, P., Bonfield, J. K., Liddle, J., Marshall, J., Ohan, V., Pollard, M. O., Whitwham, A., Keane, T., McCarthy, S. A., Davies, R. M., & Li, H. (2021). Twelve years of SAMtools and BCFtools. GigaScience, 10(2). https://doi.org/](http://paperpile.com/b/ZK73Sv/VFk6)[10.1093/gigascience/giab008](http://dx.doi.org/10.1093/gigascience/giab008)
+
+[Greiner, S., Lehwark, P., & Bock, R. (2019). OrganellarGenomeDRAW (OGDRAW) version 1.3.1: expanded toolkit for the graphical visualization of organellar genomes. Nucleic Acids Research, 47(W1), W59–W64.](http://paperpile.com/b/ZK73Sv/Rrcm)
+
+[Gu, Z., Gu, L., Eils, R., Schlesner, M., & Brors, B. (2014). circlize implements and enhances circular visualization in R. Bioinformatics (Oxford, England), 30(19), 2811–2812.](http://paperpile.com/b/ZK73Sv/YmPF)
+
+[Jin, J.-J., Yu, W.-B., Yang, J.-B., Song, Y., dePamphilis, C. W., Yi, T.-S., & Li, D.-Z. (2020). GetOrganelle: a fast and versatile toolkit for accurate de novo assembly of organelle genomes. Genome Biology, 21(1), 241.](http://paperpile.com/b/ZK73Sv/yLv9)
+
+[Katoh, K., & Standley, D. M. (2013). MAFFT multiple sequence alignment software version 7: improvements in performance and usability. Molecular Biology and Evolution, 30(4), 772–780.](http://paperpile.com/b/ZK73Sv/IltI)
+
+[Prjibelski, A., Antipov, D., Meleshko, D., Lapidus, A., & Korobeynikov, A. (2020). Using SPAdes de novo assembler. Current Protocols in Bioinformatics / Editoral Board, Andreas D. Baxevanis ... [et Al.], 70(1), e102.](http://paperpile.com/b/ZK73Sv/IN4a)
+
+[Tillich, M., Lehwark, P., Pellizzer, T., Ulbricht-Jones, E. S., Fischer, A., Bock, R., & Greiner, S. (2017). GeSeq - versatile and accurate annotation of organelle genomes. Nucleic Acids Research, 45(W1), W6–W11.](http://paperpile.com/b/ZK73Sv/hzTP)
+
+[Wick, R. R., Schultz, M. B., Zobel, J., & Holt, K. E. (2015). Bandage: interactive visualization of de novo genome assemblies. Bioinformatics , 31(20), 3350–3352.](http://paperpile.com/b/ZK73Sv/m0xv)
