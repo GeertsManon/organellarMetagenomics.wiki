@@ -23,10 +23,10 @@ From the assembly visualization and taxonomic identification steps onward, all a
 # Local Software
 
 * Bandage (v0.8.1) – Assembly graph visualization and manual disentanglement
-* Geneious Prime Plugins:
-* MAFFT (v7.490) – Multiple sequence alignment
-* RAxML-NG (v1.1.0) – Maximum-likelihood phylogenetic analysis
-* MAUVE (v2.4.0) – Whole-plastome alignment and synteny analysis
+* Geneious Prime and its plugins:
+ * MAFFT (v7.490) – Multiple sequence alignment
+ * RAxML-NG (v1.1.0) – Maximum-likelihood phylogenetic analysis
+ * MAUVE (v2.4.0) – Whole-plastome alignment and synteny analysis
 * circlize (v0.4.16) – Circular genome visualization in R (v4.4.1)
 
 Web-Based Tools
