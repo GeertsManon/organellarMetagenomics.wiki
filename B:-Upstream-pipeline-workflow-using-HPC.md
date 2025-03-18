@@ -291,8 +291,6 @@ sbatch --export=SAMPLE=AveRiv,WS=140 scripts/finetuneAssembly.slurm
 sbatch --export=SAMPLE=AveRiv,WS=160 scripts/finetuneAssembly.slurm
 ```
 
-## 5. Manual Disentanglement
-
 After running GetOrganelle, each assembly directory will contain several files:
 ```
 extended_K127.assembly_graph.fastg
@@ -306,7 +304,7 @@ other_pt.K127.complete.graph1.selected_graph.gfa
 
 Rather than relying on the automatically outputted scaffolds (`other_pt.K127.complete.graph1.2.path_sequence.fasta`), manual disentanglement of the raw assembly graph (`extended_K127.assembly_graph.fastg`) was performed.
 
-Before proceeding to quality assessment, see https://github.com/GeertsManon/organellarMetagenomics/wiki/Manual-Disentanglement-of-Chloroplast-Genomes-from-Metagenomic-Data for manual disentanglement approaches.
+Before proceeding to quality assessment, see the wiki on [manual disentanglement](https://github.com/GeertsManon/organellarMetagenomics/wiki/C:-Manual-Disentanglement-of-Chloroplast-Genomes-from-Metagenomic-Data-in-Bandage).
 
 
 
