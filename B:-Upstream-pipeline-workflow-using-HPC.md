@@ -51,7 +51,7 @@ cd organellarMetagenomics
 #SBATCH --account=l_fishgenomics_at_kul  # Replace with your project ID
 ```
 
-**Step 3**: Sample Information
+**Step 3**: Dataset Information
 
 The metagenomic sequencing data used in this study was retrieved from the NCBI Sequence Read Archive (SRA). These datasets represent different freshwater environments with varying diatom abundances:
 
