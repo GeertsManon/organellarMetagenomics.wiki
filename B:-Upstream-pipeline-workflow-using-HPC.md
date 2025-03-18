@@ -236,7 +236,20 @@ Parameter explanations:
 * Increased extension rounds (`-R 40`): Allows more iterative refinement cycles (4× the default), which is essential for recovering complete plastomes from metagenomic data where target DNA may be sparse. In environmental samples, organellar DNA can be rare, requiring additional extension rounds to complete the assembly.
 * Non-embryophyte target (`-F other_pt`): Specifically targets diatom and algal plastomes rather than plant plastomes, improving the specificity of read recruitment. This database-driven approach helps filter out non-target sequences from the complex metagenomic mixture.
 
-After successful completion, each assembly job produces the following directory structure:
+After running GetOrganelle, each assembly directory will contain several files:
+```
+extended_K127.assembly_graph.fastg
+extended_K127.assembly_graph.fastg.extend-other_pt.csv
+extended_K127.assembly_graph.fastg.extend-other_pt.fastg
+get_org.log.txt
+other_pt.K127.complete.graph1.1.path_sequence.fasta
+other_pt.K127.complete.graph1.2.path_sequence.fasta
+other_pt.K127.complete.graph1.selected_graph.gfa
+```
+
+Rather than relying on the automatically outputted scaffolds (`other_pt.K127.complete.graph1.2.path_sequence.fasta`), manual disentanglement of the raw assembly graph (`extended_K127.assembly_graph.fastg`) was performed.
+
+Before proceeding to optimizing assembly parameters or - quality assessment, see the wiki on [manual disentanglement](https://github.com/GeertsManon/organellarMetagenomics/wiki/C:-Manual-Disentanglement-of-Chloroplast-Genomes-from-Metagenomic-Data-in-Bandage).
 
 ## 5. Optimizing Assembly Parameters
 For datasets with low target abundance or high complexity (like the AveRiv sample), the default assembly parameters may not yield complete organellar genomes. This section describes how to optimize the assembly process by creating and using a custom reference database.
@@ -292,20 +305,6 @@ sbatch --export=SAMPLE=AveRiv,WS=140 scripts/finetuneAssembly.slurm
 sbatch --export=SAMPLE=AveRiv,WS=160 scripts/finetuneAssembly.slurm
 ```
 
-After running GetOrganelle, each assembly directory will contain several files:
-```
-extended_K127.assembly_graph.fastg
-extended_K127.assembly_graph.fastg.extend-other_pt.csv
-extended_K127.assembly_graph.fastg.extend-other_pt.fastg
-get_org.log.txt
-other_pt.K127.complete.graph1.1.path_sequence.fasta
-other_pt.K127.complete.graph1.2.path_sequence.fasta
-other_pt.K127.complete.graph1.selected_graph.gfa
-```
-
-Rather than relying on the automatically outputted scaffolds (`other_pt.K127.complete.graph1.2.path_sequence.fasta`), manual disentanglement of the raw assembly graph (`extended_K127.assembly_graph.fastg`) was performed.
-
-Before proceeding to quality assessment, see the wiki on [manual disentanglement](https://github.com/GeertsManon/organellarMetagenomics/wiki/C:-Manual-Disentanglement-of-Chloroplast-Genomes-from-Metagenomic-Data-in-Bandage).
 
 
 
