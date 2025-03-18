@@ -106,7 +106,7 @@ Slurm job arrays allow for the simultaneous execution of the same script across 
 * The `--array=1-16` flag in Slurm executes the script separately for each dataset
 * The script reads the corresponding SRA ID from datasets using its job index
 
-Example of how each script accesses the appropriate sample:
+Example of how each script accesses the appropriate dataset:
 ```
 # Inside each Slurm script
 CONFIG=datasets.txt
