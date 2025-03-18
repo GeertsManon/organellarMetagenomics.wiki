@@ -217,7 +217,6 @@ mv 2_TrimmedData/16_ERR9631049_R1_paired.fastq.gz 2_TrimmedData/ResCRep_R1_paire
 mv 2_TrimmedData/16_ERR9631049_R2_paired.fastq.gz 2_TrimmedData/ResCRep_R2_paired.fastq.gz
 
 ```
-
 ## 4. Assembly
 
 This section covers the process of assembling chloroplast genomes from trimmed metagenomic data using GetOrganelle.
