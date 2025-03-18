@@ -108,13 +108,13 @@ These patterns provide valuable diagnostic information about the assembly's accu
 
 The ResCRep dataset showcases how quality assessment can validate our disentanglement approach while revealing the presence of multiple related species. The circular plot for ResCRep highlights several important findings.
 
-## Mapping Characteristics:
+## Mapping Characteristics
 
 * At lower identity thresholds (80-90%), plotted as light blue lines, a higher proportion of non-target reads mapped throughout the entire plastome, indicating the presence of another closely related diatom species
 * At 99% identity threshold (darker blue in the coverage track), the coverage profile became remarkably uniform, confirming the successful isolation of the dominant species through our assembly and manual disentanglement process
 * Moderate abundance compared to other samples, with a median depth of 289X and 0.315% of total reads mapping to the assembly
 
-## Variant Analysis:
+## Variant Analysis
 
 * No homozygous SNPs were detected at high identity thresholds, validating that our consensus sequence accurately represents the predominant genome
 * At 99% identity threshold, 19 heterozygous SNPs were observed
