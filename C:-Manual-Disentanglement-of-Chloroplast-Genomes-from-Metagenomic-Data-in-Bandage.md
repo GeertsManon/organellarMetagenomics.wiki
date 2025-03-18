@@ -184,7 +184,7 @@ Here, we focused on the assembly graph generated with a Word Size of 60, which r
 
 This structure reflects a characteristic quadripartite structure of diatom plastomes, which consists of an unduplicated large loop reflecting the Large Single Copy (LSC) region, a Small Single Copy (SSC) region, and two nodes connecting the loops (IRa and IRb). This quadripartite structure is fragmented in the IR regions and in the LSC region. 
 
-## **Step 5**: Save entire structure to FASTA format
+## **Step 5**: Save scaffolds to FASTA format
 
 1. Click on "Output" and "Specify exact path for copy/save"
 2. Do not click on "Circular path"
