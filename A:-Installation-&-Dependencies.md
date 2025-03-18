@@ -2,7 +2,7 @@
 
 The **OrganellarMetagenomics** pipeline is designed to run on high-performance computing (HPC) clusters and has been tested on the Vlaams Supercomputer Center (VSC-HPC, Leuven, Belgium). The pipeline is Slurm-based, meaning job submission and resource management are handled via Slurm scripts.
 
-The workflow is split between HPC environment (for computationally intensive steps) and local environment (for visualization and analysis):
+The workflow is split between HPC environment (for computationally intensive steps) and local environment (for visualization and downstream analyses):
 
 1. HPC Environment: Data acquisition, quality control, assembly, and read mapping
 2. Local Environment: Assembly visualization, manual disentanglement, annotation, and phylogenetic analyses
