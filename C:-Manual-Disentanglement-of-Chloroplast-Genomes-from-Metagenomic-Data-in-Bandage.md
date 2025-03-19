@@ -21,8 +21,7 @@ Before beginning manual disentanglement, ensure you have the following tools ins
 
 * [Bandage](https://rrwick.github.io/Bandage/): For visualization and manipulation of assembly graphs
 * [BLAST](https://blast.ncbi.nlm.nih.gov/Blast.cgi): For identifying target contigs within the assembly
-* [GetOrganelle](https://github.com/Kinggerm/GetOrganelle): For initial assembly and automated scaffold generation
-* [Geneious Prime](https://www.geneious.com/): For assembling fragmented scaffolds by mapping to a close relative
+* [Geneious Prime](https://www.geneious.com/): For assembling fragmented scaffolds by mapping to a close relative (only needed if assembly is fragmented)
 
 Below are step-by-step guides for each dataset, progressing from simpler (LakeMen) to more complex (AveRiv) cases.
 
