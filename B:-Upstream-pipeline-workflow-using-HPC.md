@@ -35,7 +35,7 @@ organellarMetagenomics/
 └── scripts/                    # Pipeline scripts
 └── datasets.txt                # Configuration file for job array submissions containing metadata 
 └── adapters.fasta              # Adapter sequences used for trimming
-└── ...
+└── exampleFiles                # Files of AveRiv, LakeMen and ResCRep used in the paper
 ```
 
 ## 2. Data retrieval
