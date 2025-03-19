@@ -114,7 +114,7 @@ The `trimReads.slurm` script executes a three-stage process:
 
 1. Pre-trimming quality assessment using `FastQC` v0.11.8
 2. Quality trimming and adapter removal using `Trimmomatic` v0.39
-- Adapter Removal: The `ILLUMINACLIP:adapters:2:30:10` parameter identifies and removes adapter sequences that could interfere with downstream analyses. This setting allows for two seed mismatches, requiring a minimum alignment score of 30 for palindrome matching and a minimum score of 10 for simple adapter matching.
+- Adapter Removal: The `ILLUMINACLIP:adapters.fasta:2:30:10` parameter identifies and removes adapter sequences that could interfere with downstream analyses. This setting allows for two seed mismatches, requiring a minimum alignment score of 30 for palindrome matching and a minimum score of 10 for simple adapter matching. If necessary, you can easily add adapter sequences to the `adapters.fasta` file.
 - Quality Trimming: A 4-base sliding window scans each read and trims when the average Phred quality score drops below 20 (`SLIDINGWINDOW:4:20`). This approach ensures that low-quality portions of reads are removed while preserving high-quality regions.
 - Length Filtering: After quality trimming, reads shorter than 50 base pairs are discarded (`MINLEN:50`). This step ensures that only sufficiently long, high-quality reads are retained for assembly and analysis.
 3. Post-trimming quality assessment using `FastQC` v0.11.8
